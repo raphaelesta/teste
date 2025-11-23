@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TESTE</title>
+
+<style>
+    body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #5c0000, #490000, #4e0000);
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+    }
+
+    #container {
+        text-align: center;
+        max-width: 380px;
+        background: rgba(255, 255, 255, 0.10);
+        padding: 35px;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.4);
+        backdrop-filter: blur(9px);
+    }
+
+    h2 {
+        margin-top: 0;
+    }
+
+    button {
+        padding: 12px 25px;
+        margin: 10px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.2s;
+        background: #ad0000e7;
+        color: white;
+    }
+
+    button:hover {
+        background: #9b0000e5;
+        transform: scale(1.07);
+    }
+
+    #nao {
+        background: #880000c2;
+        position: relative;
+    }
+
+    #convite {
+        display: none;
+        margin-top: 15px;
+    }
+
+    #resposta {
+        margin-top: 18px;
+        font-size: 18px;
+        min-height: 30px;
+    }
+</style>
+</head>
+<body>
+
+<div id="container">
+
+    <button id="abrir">Clique aqui</button>
+
+    <div id="convite">
+        <h2>Oi Sofia :p</h2>
+        <p>Então… eu tava pensando
+          e queria saber se tu toparia sair comigo?
+          <br><br>aceitaai-📍</p>
+        <button id="sim">Sim😁</button>
+        <button id="nao">Não😐</button>
+
+        <p id="resposta"></p>
+    </div>
+
+</div>
+
+<script>
+    const abrir = document.getElementById("abrir");
+    const convite = document.getElementById("convite");
+    const botaoNao = document.getElementById("nao");
+    const botaoSim = document.getElementById("sim");
+    const resposta = document.getElementById("resposta");
+
+    abrir.addEventListener("click", () => {
+        convite.style.display = "block";
+        abrir.style.display = "none";
+    });
+
+    // Botão "não" escapando
+    botaoNao.addEventListener("mouseenter", () => {
+        const x = Math.random() * 300 - 210;
+        const y = Math.random() * 300 - 210;
+        botaoNao.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    botaoSim.addEventListener("click", () => {
+        resposta.innerHTML ="me chama pra gente combinar direitoKKKKKK";
+    });
+</script>
+
+</body>
+</html>
